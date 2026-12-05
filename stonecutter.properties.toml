@@ -4,7 +4,7 @@ mod.group = "ca.fireball1725.devworld"
 mod.artifact = "DevWorld3"
 mod.curse_project_id = "243748"
 mod.modrinth_project_id = "FGQpIsgp"
-mod.version = "26.10.0"
+mod.version = "26.12.0"
 mod.authors = "FireBall1725"
 mod.description = "One-click creative flat world for testing your mod, with load, delete and regenerate from the title screen."
 
