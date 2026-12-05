@@ -37,7 +37,7 @@ dependencies {
 
     // Use `mod{dependency type}` even on 26.1+ - loom-back-compat converts them
     modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
-    fapi("fabric-lifecycle-events-v1", "fabric-resource-loader-v0", "fabric-screen-api-v1")
+    fapi("fabric-command-api-v2", "fabric-lifecycle-events-v1", "fabric-resource-loader-v0", "fabric-screen-api-v1")
 }
 
 loom {

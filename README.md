@@ -82,6 +82,12 @@ The old `rule_daylight` style keys and `daylight_time` are still read and get re
 
 Set the `DEVWORLD_CONFIG` environment variable to the URL of a JSON file in the same format and it is used as the defaults, so a team can share one config. Your local `config/devworld.json` still wins. The title screen shows a green line in the top left when the file loaded, and a red one when it did not.
 
+### Exporting a world
+
+Set up a flat world the way you like it, then run `/devworld export`. It writes `devworld-export.json` to your Minecraft folder and puts a link to it in chat. The file is in the config format above, so you can drop it in as `config/devworld.json` or host it for `DEVWORLD_CONFIG`.
+
+The export holds the flat layers and biome, the game rules, the game mode, difficulty, seed, world name, whether commands are allowed, and the time of day. A world does not remember how it was created, so `bonus_chest` and `generate_structures` are copied from your current config.
+
 ## Building
 
 Gradle needs JDK 25 (Loom 1.18). The game itself builds against Java 17 or 21 depending on the version.

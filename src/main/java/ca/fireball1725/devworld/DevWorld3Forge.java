@@ -3,8 +3,11 @@ package ca.fireball1725.devworld;
 //? if forge {
 /*import ca.fireball1725.devworld.client.DevWorldTitleScreen;
 import ca.fireball1725.devworld.config.DevWorldConfig;
+import ca.fireball1725.devworld.util.WorldExporter;
+import net.minecraft.commands.Commands;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterClientCommandsEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.server.ServerStartedEvent;
@@ -39,6 +42,9 @@ public class DevWorld3Forge {
                 //DevWorldTitleScreen.render(title, event.getPoseStack(), event.getMouseX(), event.getMouseY());
             }
         });
+        MinecraftForge.EVENT_BUS.addListener((RegisterClientCommandsEvent event) ->
+                event.getDispatcher().register(Commands.literal("devworld")
+                        .then(Commands.literal("export").executes(context -> WorldExporter.export()))));
         MinecraftForge.EVENT_BUS.addListener((ServerStartedEvent event) ->
                 DevWorldCommon.onServerStarted(event.getServer()));
     }

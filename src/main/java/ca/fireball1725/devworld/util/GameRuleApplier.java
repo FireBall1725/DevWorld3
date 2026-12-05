@@ -63,6 +63,23 @@ public final class GameRuleApplier {
             DevWorldCommon.LOGGER.warn("Unknown game rule {} in the DevWorld config", name);
         }
     }
+
+    /** Every game rule of the world, by name. */
+    public static JsonObject export(GameRules rules) {
+        JsonObject result = new JsonObject();
+        GameRules.visitGameRuleTypes(new GameRules.GameRuleTypeVisitor() {
+            @Override
+            public <T extends GameRules.Value<T>> void visit(GameRules.Key<T> key, GameRules.Type<T> type) {
+                T rule = rules.getRule(key);
+                if (rule instanceof GameRules.BooleanValue booleanRule) {
+                    result.addProperty(key.getId(), booleanRule.get());
+                } else if (rule instanceof GameRules.IntegerValue integerRule) {
+                    result.addProperty(key.getId(), integerRule.get());
+                }
+            }
+        });
+        return result;
+    }
     //?}
     //? if >=26.1 {
     /*// The old name of a rule, mapped to its new name and whether the new rule means the opposite
@@ -127,6 +144,30 @@ public final class GameRuleApplier {
                 DevWorldCommon.LOGGER.warn("Game rule {} does not take the value {}", name, value);
             }
         }
+    }
+
+    // Every game rule of the world; the ones that were renamed keep the name the config has always used
+    public static JsonObject export(GameRules rules) {
+        Map<String, Map.Entry<String, Renamed>> oldNames = new HashMap<>();
+        RENAMED.forEach((name, renamed) -> oldNames.put(renamed.id(), Map.entry(name, renamed)));
+
+        JsonObject result = new JsonObject();
+        rules.availableRules().forEach(rule -> {
+            Object value = rules.get(rule);
+            if (rule.id().equals("fire_spread_radius_around_player") && value instanceof Integer radius) {
+                result.addProperty("doFireTick", radius != 0);
+                return;
+            }
+            var old = oldNames.get(rule.id());
+            if (old != null && value instanceof Boolean flag) {
+                result.addProperty(old.getKey(), old.getValue().inverted() ? !flag : flag);
+            } else if (value instanceof Boolean flag) {
+                result.addProperty(rule.id(), flag);
+            } else if (value instanceof Integer number) {
+                result.addProperty(rule.id(), number);
+            }
+        });
+        return result;
     }
 
     private static void set(GameRules rules, GameRule<?> rule, String name, Object value) {

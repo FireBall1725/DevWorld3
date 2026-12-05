@@ -8,5 +8,10 @@
   "devworld.hover.delete": "Press [LEFT SHIFT] two times to enable delete",
 
   "devworld.config.external": "Dev World: external config loaded (%s)",
-  "devworld.config.external_failed": "Dev World: external config failed to load, see the log"
+  "devworld.config.external_failed": "Dev World: external config failed to load, see the log",
+
+  "devworld.export.success": "Exported world settings to %s",
+  "devworld.export.failed": "Could not export world settings: %s",
+  "devworld.export.no_server": "Export only works in a singleplayer world",
+  "devworld.export.not_flat": "Export only works in a flat world"
 }
