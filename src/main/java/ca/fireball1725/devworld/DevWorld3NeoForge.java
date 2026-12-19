@@ -34,6 +34,9 @@ public class DevWorld3NeoForge {
         });
         NeoForge.EVENT_BUS.addListener((ScreenEvent.Render.Post event) -> {
             if (event.getScreen() instanceof TitleScreen title) {
+                //? if >=26.4
+                //DevWorldTitleScreen.render(title, event.getGuiGraphics());
+                //? if <26.4
                 DevWorldTitleScreen.render(title, event.getGuiGraphics(), event.getMouseX(), event.getMouseY());
             }
         });

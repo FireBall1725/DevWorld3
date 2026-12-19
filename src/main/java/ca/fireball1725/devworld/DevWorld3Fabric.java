@@ -35,8 +35,10 @@ public class DevWorld3Fabric implements ClientModInitializer {
                 /*ScreenKeyboardEvents.afterKeyPress(screen)
                         .register((s, event) -> DevWorldTitleScreen.keyPressed(event.key()));
                 ScreenEvents.afterExtract(screen)
-                        .register((s, graphics, mouseX, mouseY, tickDelta) ->
-                                DevWorldTitleScreen.render(title, graphics, mouseX, mouseY));
+                        //? if >=26.4
+                        //.register((s, graphics) -> DevWorldTitleScreen.render(title, graphics));
+                        //? if <26.4
+                        .register((s, graphics, x, y, delta) -> DevWorldTitleScreen.render(title, graphics, x, y));
                 *///?}
                 //? if <26.1 {
                 ScreenKeyboardEvents.afterKeyPress(screen)
