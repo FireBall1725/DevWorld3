@@ -2,6 +2,7 @@ package ca.fireball1725.devworld.client;
 
 import ca.fireball1725.devworld.DevWorldCommon;
 import ca.fireball1725.devworld.config.DevWorldConfig;
+import ca.fireball1725.devworld.util.Compat;
 import ca.fireball1725.devworld.util.DevWorldUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -61,9 +62,9 @@ public final class DevWorldTitleScreen {
             keyShiftCount = 0;
         });
 
-        buttonCreate.visible = false;
-        buttonLoad.visible = false;
-        buttonDelete.visible = false;
+        Compat.setVisible(buttonCreate, false);
+        Compat.setVisible(buttonLoad, false);
+        Compat.setVisible(buttonDelete, false);
         buttonDelete.active = false;
         keyShiftCount = 0;
 
@@ -85,9 +86,9 @@ public final class DevWorldTitleScreen {
 
     private static void updateVisibility() {
         boolean exists = DEV_WORLD.saveExists();
-        buttonCreate.visible = !exists;
-        buttonDelete.visible = exists;
-        buttonLoad.visible = exists;
+        Compat.setVisible(buttonCreate, !exists);
+        Compat.setVisible(buttonDelete, exists);
+        Compat.setVisible(buttonLoad, exists);
     }
 
     private static int titleX(TitleScreen screen) {
@@ -112,9 +113,15 @@ public final class DevWorldTitleScreen {
     }
 
     private static boolean showDeleteHint() {
-        return buttonDelete.isHoveredOrFocused() && buttonDelete.visible && !buttonDelete.active;
+        return Compat.isHoveredOrFocused(buttonDelete) && Compat.isVisible(buttonDelete) && !buttonDelete.active;
     }
 
+    //? if >=26.4 {
+    /*public static void render(TitleScreen screen, GuiGraphicsExtractor graphics) {
+        render(screen, graphics, graphics.mouseX(), graphics.mouseY());
+    }
+
+    *///?}
     //? if >=26.1 {
     /*/^* Called at the end of the title screen render; draws the mod name and the delete hint. ^/
     public static void render(TitleScreen screen, GuiGraphicsExtractor graphics, int mouseX, int mouseY) {

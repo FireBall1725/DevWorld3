@@ -16,6 +16,7 @@ One jar per loader and Minecraft version, named `DevWorld3-{platform}-{mcVersion
 | 26.1      | yes    |       | yes      |
 | 26.2      | yes    |       | yes      |
 | 26.3      | yes    |       | yes      |
+| 26.4      | yes    |       | yes      |
 
 Fabric needs Fabric API. Versions look like `26.10.0` (year, month, revision).
 

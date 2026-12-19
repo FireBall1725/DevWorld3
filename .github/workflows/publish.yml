@@ -24,7 +24,8 @@ jobs:
       fail-fast: false
       matrix:
         node: [1.19.2-fabric, 1.19.2-forge, 1.20.1-fabric, 1.20.1-forge, 1.21.1-fabric, 1.21.1-neoforge,
-               26.1-fabric, 26.1-neoforge, 26.2-fabric, 26.2-neoforge, 26.3-fabric, 26.3-neoforge]
+               26.1-fabric, 26.1-neoforge, 26.2-fabric, 26.2-neoforge, 26.3-fabric, 26.3-neoforge,
+               26.4-fabric, 26.4-neoforge]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -103,7 +104,7 @@ jobs:
           WEBHOOK: ${{ secrets.DISCORD_MODS_WEBHOOK }}
           MOD_NAME: DevWorld
           # Keep in step with the matrix above.
-          MC_VERSIONS: "1.19.2, 1.20.1, 1.21.1, 26.1, 26.2, 26.3"
+          MC_VERSIONS: "1.19.2, 1.20.1, 1.21.1, 26.1, 26.2, 26.3, 26.4"
           LINKS: Modrinth|https://modrinth.com/project/FGQpIsgp;CurseForge|https://www.curseforge.com/minecraft/mc-mods/devworld;GitHub|https://github.com/FireBall1725/DevWorld3/releases/tag/${{ github.ref_name }}
           NOTES_FILE: notes.md
         run: |
